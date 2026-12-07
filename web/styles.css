@@ -1,0 +1,66 @@
+body {
+    background-color: #c6dcf0;
+    font-family: "Times New Roman", serif;
+    margin: 20px;
+}
+
+h1 {
+    background-color: #335577;
+    color: white;
+    text-align: center;
+    font-size: 2.5rem;
+    padding: 20px 10px;
+    margin: 0 0 20px;
+}
+
+.caixas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.caixa {
+    background-color: white;
+    border: 2px solid #335577;
+    padding: 0 20px 20px;
+    overflow-wrap: anywhere;
+}
+
+input,
+select {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#areaCliente,
+#areaAgente {
+    display: contents;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#areaPedidos {
+    grid-column: 1 / -1;
+}
+
+#pedidos input {
+    width: auto;
+    max-width: 100%;
+}
+
+pre {
+    white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+}

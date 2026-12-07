@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aluguel de Automóveis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Aluguel de Automóveis</h1>
+    <p><b id="logado">Ninguém logado</b> <button id="sair">Sair</button></p>
+    <pre id="saida" role="status"></pre>
+
+    <div class="caixas">
+        <div class="caixa">
+            <h2>Login</h2>
+            <form id="login">
+                <p><label>Email <input name="email" type="email" required></label></p>
+                <p><label>Senha <input name="senha" type="password" required></label></p>
+                <button>Entrar</button>
+            </form>
+        </div>
+
+        <div class="caixa">
+            <h2>Cadastro de cliente</h2>
+            <form id="cadastroCliente">
+                <p><label>Email <input name="email" type="email" required></label></p>
+                <p><label>Senha (mínimo 8) <input name="senha" type="password" minlength="8" required></label></p>
+                <p><label>Nome <input name="nome" required></label></p>
+                <p><label>CPF (11 dígitos) <input name="cpf" pattern="\d{11}" required></label></p>
+                <p><label>RG <input name="rg" required></label></p>
+                <p><label>Profissão <input name="profissao" required></label></p>
+                <p><label>Rua <input name="rua" required></label></p>
+                <p><label>Número <input name="numero" required></label></p>
+                <p><label>Bairro <input name="bairro"></label></p>
+                <p><label>Cidade <input name="cidade" required></label></p>
+                <p><label>Estado <input name="estado" required></label></p>
+                <p><label>CEP <input name="cep" required></label></p>
+                <p><label>Empregador 1 <input name="empregador1"></label> <label>Rendimento <input name="rendimento1" type="number" min="0" step="0.01"></label></p>
+                <p><label>Empregador 2 <input name="empregador2"></label> <label>Rendimento <input name="rendimento2" type="number" min="0" step="0.01"></label></p>
+                <p><label>Empregador 3 <input name="empregador3"></label> <label>Rendimento <input name="rendimento3" type="number" min="0" step="0.01"></label></p>
+                <button>Cadastrar cliente</button>
+            </form>
+        </div>
+
+        <div class="caixa">
+            <h2>Cadastro de agente</h2>
+            <form id="cadastroAgente">
+                <p><label>Email <input name="email" type="email" required></label></p>
+                <p><label>Senha (mínimo 8) <input name="senha" type="password" minlength="8" required></label></p>
+                <p><label>Nome <input name="nome" required></label></p>
+                <p><label>CNPJ <input name="cnpj" required></label></p>
+                <p><label>Endereço <input name="endereco" required></label></p>
+                <p><label>Tipo <select name="tipo"><option value="empresa">Empresa</option><option value="banco">Banco</option></select></label></p>
+                <button>Cadastrar agente</button>
+            </form>
+        </div>
+
+        <div id="areaCliente" hidden>
+            <div class="caixa">
+                <h2>Novo pedido</h2>
+                <form id="novoPedido">
+                    <p><label>Automóvel <select name="automovel" required></select></label></p>
+                    <p><label>Início <input name="dataInicio" type="date" required></label></p>
+                    <p><label>Fim <input name="dataFim" type="date" required></label></p>
+                    <button>Criar pedido</button>
+                </form>
+            </div>
+
+            <div class="caixa">
+                <h2>Meus dados</h2>
+                <pre id="meusDados"></pre>
+            </div>
+        </div>
+
+        <div id="areaAgente" hidden>
+            <div class="caixa">
+                <h2>Novo automóvel</h2>
+                <form id="novoAutomovel">
+                    <p><label>Marca <input name="marca" required></label></p>
+                    <p><label>Modelo <input name="modelo" required></label></p>
+                    <p><label>Ano <input name="ano" type="number" required></label></p>
+                    <p><label>Placa <input name="placa" required></label></p>
+                    <p><label>Matrícula <input name="matricula" required></label></p>
+                    <button>Cadastrar automóvel</button>
+                </form>
+            </div>
+
+            <div class="caixa">
+                <h2>Clientes</h2>
+                <ul id="clientes"></ul>
+            </div>
+        </div>
+
+        <div id="areaPedidos" class="caixa" hidden>
+            <h2>Pedidos</h2>
+            <ul id="pedidos"></ul>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
